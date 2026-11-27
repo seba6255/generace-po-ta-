@@ -21,3 +21,36 @@ function updateMultiples() {
 
 factorInput.addEventListener("input", updateMultiples);
 updateMultiples();
+
+const motherboardTabs = document.querySelectorAll("[data-board]");
+const motherboardPanels = document.querySelectorAll("[data-board-panel]");
+
+motherboardTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const selectedBoard = tab.dataset.board;
+
+    motherboardTabs.forEach((otherTab) => {
+      const selected = otherTab === tab;
+      otherTab.setAttribute("aria-selected", String(selected));
+      otherTab.tabIndex = selected ? 0 : -1;
+    });
+
+    motherboardPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.boardPanel !== selectedBoard;
+    });
+  });
+
+  tab.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+      return;
+    }
+
+    event.preventDefault();
+    const tabs = Array.from(motherboardTabs);
+    const currentIndex = tabs.indexOf(tab);
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    const nextIndex = (currentIndex + direction + tabs.length) % tabs.length;
+    tabs[nextIndex].focus();
+    tabs[nextIndex].click();
+  });
+});

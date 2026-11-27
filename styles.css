@@ -124,6 +124,98 @@ th { background: var(--soft-green); }
   margin-top: 14px;
 }
 .history-timeline .history-card { min-width: 0; }
+.motherboard-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.motherboard-model {
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.motherboard-model dl { margin: 8px 0 0; }
+.motherboard-model dt { margin-top: 8px; font-weight: bold; }
+.motherboard-model dd { margin-left: 0; }
+.motherboard-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+.motherboard-tabs button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--green);
+  background: #fff;
+  color: var(--green);
+  font: bold 1rem Arial, sans-serif;
+  cursor: pointer;
+}
+.motherboard-tabs button[aria-selected="true"] {
+  background: var(--green);
+  color: #fff;
+}
+.motherboard-tabs button:focus-visible {
+  outline: 3px solid #e8c65c;
+  outline-offset: 3px;
+}
+a .motherboard-board {
+  display: flex;
+  flex-direction: column;
+}
+.motherboard-board h4 { margin: 6px 0 10px; }
+.motherboard-board > .motherboard-diagram { order: 1; }
+.motherboard-board > .motherboard-parts { order: 2; }
+.motherboard-diagram { overflow-x: auto; }
+.motherboard-diagram svg { min-width: 620px; }
+.motherboard-photo-board {
+  position: relative;
+  width: min(560px, 100%);
+  height: min(560px, 100vw - 40px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.motherboard-photo-board img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.motherboard-photo-board .motherboard-photo-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+.motherboard-photo-board.gigabyte-photo-board {
+  height: min(560px, 100vw - 40px);
+}
+.motherboard-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.motherboard-parts article {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.motherboard-parts p { margin: 8px 0 0; }
+.motherboard-glossary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.motherboard-glossary article {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.motherboard-glossary p { margin: 8px 0 0; }
 .home-page {
   display: grid;
   min-height: 100vh;
@@ -142,7 +234,8 @@ footer p { margin: 0 auto; }
 
 @media (max-width: 700px) {
   .layout { grid-template-columns: 1fr; }
-  .models, .cards, .timeline, .architecture-diagrams, .history-timeline { grid-template-columns: 1fr; }
+  .models, .cards, .timeline, .architecture-diagrams, .history-timeline,
+  .motherboard-models, .motherboard-parts, .motherboard-glossary { grid-template-columns: 1fr; }
   .site-header { padding: 22px 18px; }
   .content { padding: 18px; }
   .flow { grid-template-columns: 1fr; gap: 6px; }

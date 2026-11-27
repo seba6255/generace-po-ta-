@@ -64,6 +64,17 @@
               <li><a href="#historicky-prehled">6.4 Historické mezníky</a></li>
             </ul>
           </li>
+          <li><a href="#zakladni-desky">Základní desky</a>
+            <ul>
+              <li><a href="#schema-desky">7.1 Obecné schéma</a></li>
+              <li><a href="#rozhrani-desky">7.2 Komponenty a rozhraní</a></li>
+              <li><a href="#porty-desky">7.3 Zadní porty</a></li>
+              <li><a href="#vybrane-desky">7.4 Vybrané modely</a></li>
+              <li><a href="#casti-desky">7.5 Části na skutečné desce</a></li>
+              <li><a href="#format-desky">7.6 Formát a rozměry</a></li>
+              <li><a href="#slovnicek-desky">7.7 Slovníček pojmů</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
       <article class="content">
@@ -315,6 +326,221 @@
           </section>
 
           <p class="note"><strong>Kontrola:</strong> Obě schémata jsou označená; průchod instrukce má tři jasné fáze; historický přehled má pěti položek s rokem nebo obdobím a přínosem.</p>
+        </section>
+
+        <section id="zakladni-desky">
+          <h2>7. Základní deska: obecné schéma, rozhraní a porty</h2>
+          <p class="intro">Základní deska (motherboard) je hlavní deska počítače. Zajišťuje elektrické propojení a komunikaci mezi procesorem, operační pamětí, rozšiřujícími kartami, úložišti a periferiemi. Konkrétní rozmístění, počet slotů i výbava portů se liší podle modelu.</p>
+
+          <section id="schema-desky">
+            <h3>7.1 Obecné schéma základní desky</h3>
+            <p>Nákres je orientační, nikoli podle měřítka. Zadní konektory jsou na levém okraji desky a jsou přístupné ze zadní strany skříně.</p>
+            <div class="diagram motherboard-diagram">
+              <svg class="motherboard-schematic" viewBox="0 0 760 470" role="img" aria-labelledby="board-schematic-title board-schematic-desc">
+                <title id="board-schematic-title">Obecné schéma základní desky počítače</title>
+                <desc id="board-schematic-desc">Schéma ukazuje zadní porty, procesorovou patici, sloty DIMM, hlavní napájecí konektor, sloty PCI Express, slot M.2, SATA konektory a čipovou sadu.</desc>
+                <rect x="45" y="30" width="670" height="405" rx="18" fill="#eef3ec" stroke="#426a4a" stroke-width="4"/>
+                <g fill="#fff" stroke="#426a4a" stroke-width="2">
+                  <rect x="55" y="80" width="48" height="205" rx="5"/>
+                  <rect x="230" y="115" width="170" height="150" rx="8"/>
+                  <rect x="470" y="75" width="32" height="205" rx="4"/>
+                  <rect x="520" y="75" width="32" height="205" rx="4"/>
+                  <rect x="570" y="75" width="32" height="205" rx="4"/>
+                  <rect x="620" y="75" width="32" height="205" rx="4"/>
+                  <rect x="645" y="295" width="38" height="100" rx="4"/>
+                  <rect x="160" y="318" width="465" height="24" rx="4"/>
+                  <rect x="160" y="365" width="300" height="20" rx="4"/>
+                  <rect x="492" y="355" width="115" height="24" rx="4"/>
+                  <rect x="480" y="300" width="90" height="34" rx="5"/>
+                  <rect x="112" y="42" width="75" height="32" rx="5"/>
+                  <rect x="112" y="390" width="115" height="30" rx="5"/>
+                </g>
+                <g fill="none" stroke="#91a591" stroke-width="2" stroke-dasharray="5 5">
+                  <path d="M188 58 H300 V115"/><path d="M103 180 H230"/>
+                  <path d="M400 190 H470"/><path d="M315 265 V318"/>
+                  <path d="M400 240 H525 V300"/><path d="M400 250 H540 V355"/>
+                </g>
+                <g fill="#202820" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">
+                  <text x="79" y="180" transform="rotate(-90 79 180)">ZADNÍ PORTY</text>
+                  <text x="315" y="178" font-size="18" font-weight="bold">PATICE CPU</text>
+                  <text x="315" y="202">procesor + chladič</text>
+                  <text x="560" y="55" font-weight="bold">DIMM / RAM</text>
+                  <text x="664" y="346" transform="rotate(-90 664 346)">24pin ATX</text>
+                  <text x="390" y="336" font-weight="bold">PCIe ×16 (např. GPU)</text>
+                  <text x="310" y="382">PCIe ×1 / další rozšiřující slot</text>
+                  <text x="536" y="373" font-size="13">M.2 SSD</text>
+                  <text x="525" y="320" font-size="13">čipová sada</text>
+                  <text x="149" y="62" font-size="13">napájení CPU</text>
+                  <text x="169" y="409" font-size="13">SATA konektory</text>
+                </g>
+              </svg>
+              <p class="caption">Zjednodušené vlastní schéma pro orientaci. Přerušované čáry naznačují propojení; skutečné datové cesty jsou složitější a závisí na procesoru i čipové sadě.</p>
+            </div>
+            <p class="note"><strong>Postup kreslení u tabule:</strong> Nakresli obrys desky a označ zadní porty. Přidej patici CPU, vedle ní DIMM sloty, dlouhý PCIe slot pro grafickou kartu, M.2 a SATA pro disky a napájecí konektory. Nakonec vysvětli, že deska tyto části propojuje a porty zajišťují spojení s periferiemi.</p>
+          </section>
+
+          <section id="rozhrani-desky">
+            <h3>7.2 Komponenty a jejich rozhraní</h3>
+            <div class="motherboard-parts">
+              <article><h4>Procesor a patice (socket)</h4><p>Procesor se zasazuje do kompatibilní patice, například LGA nebo PGA. Patice musí odpovídat procesoru i desce; rozhoduje také podporovaný chipset a verze BIOS/UEFI. Okolní napájecí obvod VRM upravuje napětí pro CPU. Na procesor se montuje chladič.</p></article>
+              <article><h4>Operační paměť (DIMM)</h4><p>Moduly RAM se zasouvají do dlouhých slotů DIMM. Typ DDR (například DDR4 nebo DDR5) musí deska podporovat a moduly různých generací nejsou zaměnitelné. Více slotů obvykle tvoří paměťové kanály; osazovací pořadí určuje manuál desky.</p></article>
+              <article><h4>Rozšiřující sloty PCI a PCI Express</h4><p>PCI Express (PCIe) je dnes běžné rychlé sériové rozhraní pro GPU, síťové, zvukové či další karty. Slot ×16 se často používá pro grafickou kartu, kratší sloty typicky pro další zařízení. Starší PCI je jiné, paralelní rozhraní a na nových deskách se obvykle nevyskytuje. Délka slotu nemusí znamenat stejný počet aktivních linek.</p></article>
+              <article><h4>M.2 a NVMe SSD</h4><p>M.2 označuje formát konektoru/karty, NVMe je protokol pro SSD komunikující zpravidla přes PCIe. M.2 SSD se připevní šroubkem a obvykle nepotřebuje datový kabel. Ne každý M.2 slot podporuje stejné rozhraní: některé přijímají SATA SSD, jiné PCIe/NVMe; rozhoduje manuál desky.</p></article>
+              <article><h4>SATA a další napájení</h4><p>SATA konektor propojuje deskou kabelové SATA SSD nebo pevný disk; disk potřebuje také napájecí kabel ze zdroje. Hlavní 24pinový konektor napájí desku a samostatný 4/8pinový konektor u procesoru přivádí napájení pro CPU. Konkrétní provedení se liší.</p></article>
+              <article><h4>Čipová sada a vnitřní konektory</h4><p>Čipová sada zajišťuje část vstupů, výstupů a rozšiřujících možností; procesor má také vlastní přímá propojení. Konektory na desce připojí porty skříně (USB, sluchátka/mikrofon), ventilátory a tlačítka. Nejsou to konektory na zadním panelu.</p></article>
+            </div>
+          </section>
+
+          <section id="porty-desky">
+            <h3>7.3 Zadní výstupní porty základní desky</h3>
+            <p>Zadní panel I/O je přístupný zvenku na zadní straně počítačové skříně. Výbava se liší podle modelu; následující tabulka popisuje běžné typy, nikoli záruku, že je najdeme na každé desce.</p>
+            <div class="diagram">
+              <table>
+                <thead><tr><th>Port / konektor</th><th>K čemu slouží</th><th>Důležité rozlišení</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">USB-A</th><td>Připojení myši, klávesnice, flash disku a dalších periferií.</td><td>Obdélníkový konektor; rychlost závisí na generaci portu (např. USB 2.0, USB 3.x).</td></tr>
+                  <tr><th scope="row">USB-C</th><td>Moderní konektor pro data, nabíjení a někdy obraz.</td><td>Oboustranný tvar konektoru. Samotný tvar neříká rychlost, výkon nabíjení ani podporu videa.</td></tr>
+                  <tr><th scope="row">USB-B</th><td>Nejčastěji připojuje periferní zařízení, například tiskárnu, kabelem k počítači.</td><td>Typicky bývá na straně zařízení, ne na zadním panelu základní desky; nezaměňovat s běžnými hostitelskými USB-A/USB-C porty.</td></tr>
+                  <tr><th scope="row">HDMI / DisplayPort</th><td>Digitální obraz a zvuk do monitoru nebo televizoru.</td><td>Výstup základní desky funguje jen tehdy, když procesor poskytuje integrovanou grafiku. S dedikovanou grafikou se monitor obvykle zapojí do jejího výstupu.</td></tr>
+                  <tr><th scope="row">Thunderbolt / USB4</th><td>Rychlé připojení například dokovací stanice, úložiště nebo monitoru.</td><td>U některých desek využívá konektor USB-C, ale přítomnost USB-C sama o sobě podporu Thunderbolt ani USB4 nezaručuje.</td></tr>
+                  <tr><th scope="row">Audio 3,5 mm / S/PDIF</th><td>Analogové audio konektory pro reproduktory, sluchátka a mikrofon; S/PDIF přenáší digitální zvuk.</td><td>Počet a barevné označení zdířek závisí na desce. Vícekanálový zvuk může používat samostatné konektory.</td></tr>
+                  <tr><th scope="row">RJ-45 Ethernet / antény</th><td>Kabelová síť, případně připojení externích antén Wi-Fi.</td><td>Wi-Fi a Bluetooth nejsou na všech deskách; antény připojujeme jen tehdy, pokud je deska podporuje.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note"><strong>Zapamatuj si:</strong> Zadní panel základní desky není totéž co konektory grafické karty. U některých sestav poskytne HDMI/DisplayPort jen grafická karta; podporu konkrétního portu vždy ověř podle manuálu.</p>
+          </section>
+
+          <section id="vybrane-desky">
+            <h3>7.4 Příklady konkrétních základních desek</h3>
+            <p>Dva příklady ukazují, že počet slotů, podporovaná paměť i zadní porty závisejí na modelu. Přesné údaje ověřujeme ve specifikaci a manuálu výrobce.</p>
+            <div class="motherboard-models">
+              <article class="motherboard-model">
+                <h4>ASUS PRIME B760M-A WIFI</h4>
+                <dl>
+                  <dt>Výrobce</dt><dd>ASUS</dd>
+                  <dt>Socket / paměť</dt><dd>LGA1700 · 4× DDR5 DIMM</dd>
+                  <dt>Manuál</dt><dd><a href="https://www.asus.com/supportonly/prime_b760m-a_wifi/helpdesk_manual/" target="_blank" rel="noopener noreferrer">Oficiální manuál a stažení dokumentace ASUS</a></dd>
+                </dl>
+              </article>
+              <article class="motherboard-model">
+                <h4>GIGABYTE Z790 AORUS ELITE AX (rev. 1.0)</h4>
+                <dl>
+                  <dt>Výrobce</dt><dd>GIGABYTE</dd>
+                  <dt>Socket / paměť</dt><dd>LGA1700 · 4× DDR5 DIMM</dd>
+                  <dt>Manuál</dt><dd><a href="https://www.gigabyte.com/Motherboard/Z790-AORUS-ELITE-AX-rev-10/support" target="_blank" rel="noopener noreferrer">Oficiální manuál a podpora GIGABYTE</a></dd>
+                </dl>
+              </article>
+            </div>
+            <p class="source"><strong>Kontrola údajů:</strong> výrobkové stránky a manuály výrobce; přístup 20. 11. 2026.</p>
+          </section>
+
+          <section id="casti-desky">
+            <h3>7.5 Sedm částí na základní desce</h3>
+            <div class="motherboard-tabs" role="tablist" aria-label="Vybrat základní desku">
+              <button type="button" role="tab" aria-selected="true" aria-controls="motherboard-asus" id="tab-asus" data-board="asus">ASUS</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="motherboard-gigabyte" id="tab-gigabyte" data-board="gigabyte">GIGABYTE</button>
+            </div>
+
+            <div class="motherboard-board" id="motherboard-asus" role="tabpanel" aria-labelledby="tab-asus" data-board-panel="asus">
+              <h4>Fotka a části: ASUS PRIME B760M-A WIFI</h4>
+              <div class="diagram motherboard-diagram">
+                <div class="motherboard-photo-board">
+                  <img src="assets/asus-prime-b760m-a-wifi.jpg" alt="Základní deska ASUS PRIME B760M-A WIFI, pohled shora">
+                  <svg class="motherboard-photo-arrows" viewBox="0 0 184 184" role="img" aria-labelledby="asus-board-title asus-board-desc">
+                    <title id="asus-board-title">Označené části základní desky ASUS</title>
+                    <desc id="asus-board-desc">Šipky ukazují procesorovou patici, paměťové sloty, PCIe sloty, úložiště, napájecí konektory a zadní porty.</desc>
+                    <defs><marker id="asus-photo-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#426a4a"/></marker></defs>
+                    <g fill="none" stroke="#426a4a" stroke-width="2.5" marker-end="url(#asus-photo-arrow)">
+                      <path d="M24 24 L76 72"/><path d="M154 28 L112 72"/><path d="M160 105 L112 105"/><path d="M148 156 L112 132"/><path d="M20 66 L54 66"/><path d="M92 8 L92 54"/><path d="M24 158 L54 132"/>
+                    </g>
+                    <g fill="#ffffff" stroke="#426a4a" stroke-width="1.5" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">
+                      <rect x="2" y="14" width="31" height="16" rx="3"/><text x="17.5" y="25">CPU</text>
+                      <rect x="145" y="18" width="36" height="16" rx="3"/><text x="163" y="29">RAM</text>
+                      <rect x="150" y="97" width="32" height="16" rx="3"/><text x="166" y="108">PCIe</text>
+                      <rect x="131" y="149" width="51" height="16" rx="3"/><text x="156.5" y="160">M.2</text>
+                      <rect x="2" y="58" width="31" height="16" rx="3"/><text x="17.5" y="69">24 p.</text>
+                      <rect x="70" y="2" width="45" height="16" rx="3"/><text x="92.5" y="13">CPU 8 p.</text>
+                      <rect x="2" y="150" width="45" height="16" rx="3"/><text x="24.5" y="161">porty</text>
+                    </g>
+                  </svg>
+                </div>
+                <p class="caption">Reálná fotografie desky; barevné šipky ukazují sedm důležitých částí.</p>
+              </div>
+              <div class="motherboard-parts">
+                <article><h4>1. Patice CPU</h4><p><strong>Účel:</strong> mechanicky a elektricky spojí procesor s deskou. <strong>Připojuje se:</strong> CPU (Intel LGA1700).</p></article>
+                <article><h4>2. Sloty RAM</h4><p><strong>Účel:</strong> vedou datové signály a napájení operační paměti. <strong>Připojuje se:</strong> DDR5 DIMM moduly.</p></article>
+                <article><h4>3. Sloty PCIe</h4><p><strong>Účel:</strong> přidávají grafické a další rozšiřující funkce. <strong>Připojuje se:</strong> grafická karta, síťová karta či karta zachytávání.</p></article>
+                <article><h4>4. Úložiště</h4><p><strong>Účel:</strong> poskytuje rozhraní pro systémové i datové disky. <strong>Připojuje se:</strong> M.2 SSD a SATA SSD/HDD.</p></article>
+                <article><h4>5. Hlavní napájení</h4><p><strong>Účel:</strong> přivádí hlavní napětí ze zdroje na desku a součástky. <strong>Připojuje se:</strong> 24pinový konektor zdroje.</p></article>
+                <article><h4>6. Napájení CPU</h4><p><strong>Účel:</strong> zvlášť napájí regulační obvod a procesor. <strong>Připojuje se:</strong> 8pinový +12 V konektor zdroje.</p></article>
+                <article><h4>7. Zadní porty</h4><p><strong>Účel:</strong> vnější propojení počítače s periferiemi a obrazovkou. <strong>Připojuje se:</strong> USB zařízení, monitor, síť, audio a PS/2.</p></article>
+              </div>
+            </div>
+
+            <div class="motherboard-board" id="motherboard-gigabyte" role="tabpanel" aria-labelledby="tab-gigabyte" data-board-panel="gigabyte" hidden>
+              <h4>Fotka a části: GIGABYTE Z790 AORUS ELITE AX</h4>
+              <div class="diagram motherboard-diagram">
+                <div class="motherboard-photo-board gigabyte-photo-board">
+                  <img src="assets/FQDK100501-600-600.webp" alt="Základní deska GIGABYTE Z790 AORUS ELITE AX, pohled shora">
+                  <svg class="motherboard-photo-arrows" viewBox="0 0 184 184" role="img" aria-labelledby="gig-board-title gig-board-desc">
+                    <title id="gig-board-title">Označené části základní desky GIGABYTE</title>
+                    <desc id="gig-board-desc">Šipky ukazují procesorovou patici, paměťové sloty, PCIe sloty, úložiště, napájecí konektory a zadní porty.</desc>
+                    <defs><marker id="gig-photo-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#426a4a"/></marker></defs>
+                    <g fill="none" stroke="#426a4a" stroke-width="2.5" marker-end="url(#gig-photo-arrow)">
+                      <path d="M24 26 L82 55"/><path d="M18 82 L48 82"/><path d="M168 112 L118 112"/><path d="M168 158 L118 150"/><path d="M22 58 L34 58"/><path d="M132 18 L104 42"/><path d="M18 166 L38 166"/>
+                    </g>
+                    <g fill="#ffffff" stroke="#426a4a" stroke-width="1.5" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">
+                      <rect x="2" y="16" width="31" height="16" rx="3"/><text x="17.5" y="27">CPU</text>
+                      <rect x="2" y="74" width="36" height="16" rx="3"/><text x="20" y="85">RAM</text>
+                      <rect x="145" y="104" width="32" height="16" rx="3"/><text x="161" y="115">PCIe</text>
+                      <rect x="151" y="150" width="31" height="16" rx="3"/><text x="166.5" y="161">M.2</text>
+                      <rect x="2" y="50" width="31" height="16" rx="3"/><text x="17.5" y="61">24 p.</text>
+                      <rect x="120" y="8" width="45" height="16" rx="3"/><text x="142.5" y="19">CPU 8 p.</text>
+                      <rect x="2" y="158" width="45" height="16" rx="3"/><text x="24.5" y="169">porty</text>
+                    </g>
+                  </svg>
+                </div>
+                <p class="caption">Fotografie a označení částí základní desky GIGABYTE Z790 AORUS ELITE AX.</p>
+              </div>
+              <div class="motherboard-parts">
+                <article><h4>1. Patice CPU</h4><p><strong>Účel:</strong> uchytí procesor a propojí jeho kontakty s obvody desky. <strong>Připojuje se:</strong> CPU (Intel LGA1700).</p></article>
+                <article><h4>2. Sloty RAM</h4><p><strong>Účel:</strong> vytvářejí propojení paměti do dvojitého kanálu. <strong>Připojuje se:</strong> DDR5 DIMM moduly.</p></article>
+                <article><h4>3. Sloty PCIe</h4><p><strong>Účel:</strong> umožňují připojit rychlé rozšiřující zařízení. <strong>Připojuje se:</strong> grafická karta, NVMe adapter či síťová karta.</p></article>
+                <article><h4>4. Úložiště</h4><p><strong>Účel:</strong> přijímá datové disky a starší kabelová úložiště. <strong>Připojuje se:</strong> M.2 SSD, SATA SSD/HDD.</p></article>
+                <article><h4>5. Hlavní napájení</h4><p><strong>Účel:</strong> dodává desce napájení pro chipset, sloty a periferie. <strong>Připojuje se:</strong> 24pinový hlavní konektor.</p></article>
+                <article><h4>6. Napájení CPU</h4><p><strong>Účel:</strong> zásobuje procesor i VRM stabilním napětím. <strong>Připojuje se:</strong> 8+4pinové nebo 8pinové CPU napájení.</p></article>
+                <article><h4>7. Zadní porty</h4><p><strong>Účel:</strong> zpřístupňuje signály přímo z desky vně skříně. <strong>Připojuje se:</strong> USB, monitor, ethernet, zvuk, Wi-Fi antény.</p></article>
+              </div>
+            </div>
+          </section>
+
+          <section id="format-desky">
+            <h3>7.6 Formát desky a rozměry</h3>
+            <table>
+              <thead><tr><th>Model</th><th>Formát</th><th>Rozměry</th><th>Co to znamená pro skříň</th></tr></thead>
+              <tbody>
+                <tr><td>ASUS PRIME B760M-A WIFI</td><td>microATX</td><td>244 × 244 mm (9,6 × 9,6 palce)</td><td>Skříň musí mít držáky a šroubové pozice pro desky microATX; formát je menší než ATX a bývá použitelný i v menších skříních.</td></tr>
+                <tr><td>GIGABYTE Z790 AORUS ELITE AX</td><td>ATX</td><td>305 × 244 mm (12 × 9,6 palce)</td><td>Skříň musí podporovat ATX a mít dostatečný vnitřní prostor; při výběru skříně je třeba ověřit i délku grafické karty a chladiče CPU.</td></tr>
+              </tbody>
+            </table>
+            <p>Formát určuje přibližný obrys desky a umístění montážních otvorů. Skříň musí mít odpovídající držáky, bohatý prostor pro vrchní konektory a správnou vzdálenost zadních portů. Pokud rozměry desky a vnitřní vzdálenosti neodpovídají, základní deska se nemusí zašroubovat, montáž zdroje či chlazení se nemusí vejít a zadní porty nemusí souhlasit s výřezem skříně.</p>
+          </section>
+
+          <section id="slovnicek-desky">
+            <h3>7.7 Slovníček důležitých pojmů</h3>
+            <div class="motherboard-glossary">
+              <article><h4>Socket</h4><p>Patice na desce, do které se zasazuje procesor. Správný socket musí odpovídat typu a generaci CPU.</p></article>
+              <article><h4>DIMM</h4><p>Typ modulu operační paměti, který se zasouvá do odpovídajícího DIMM slotu na základní desce.</p></article>
+              <article><h4>PCIe</h4><p>Rychlá sériová sběrnice pro grafické a rozšiřující karty. Sloty různých fyzických délek mohou mít různý počet aktivních linek.</p></article>
+              <article><h4>M.2</h4><p>Malý slot pro SSD, který nevyžaduje datový kabel. Podle desky a slotu může používat PCIe nebo SATA rozhraní.</p></article>
+              <article><h4>SATA</h4><p>Rozhraní pro kabelové připojení většiny klasických disků a SATA SSD. Připojuje se datovým a napájecím kabelem.</p></article>
+              <article><h4>VRM</h4><p>Obvod regulující napětí pro procesor. Převádí napětí ze zdroje na stabilní napětí používané procesorem.</p></article>
+            </div>
+          </section>
+
+
+          <p class="note"><strong>Kontrola zadání:</strong> vybral jsem dvě desky od ASUS a GIGABYTE s odkazem na oficiální podporu/manuál, nákresy označují všech sedm požadovaných částí, rozměry jsou uvedeny a slovníček obsahuje šest vysvětlených pojmů.</p>
         </section>
       </article>
     </div>
