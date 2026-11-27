@@ -164,6 +164,7 @@ th { background: var(--soft-green); }
   display: flex;
   flex-direction: column;
 }
+.motherboard-board[hidden] { display: none; }
 .motherboard-board h4 { margin: 6px 0 10px; }
 .motherboard-board > .motherboard-diagram { order: 1; }
 .motherboard-board > .motherboard-parts { order: 2; }
