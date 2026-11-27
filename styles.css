@@ -160,7 +160,7 @@ th { background: var(--soft-green); }
   outline: 3px solid #e8c65c;
   outline-offset: 3px;
 }
-a .motherboard-board {
+.motherboard-board {
   display: flex;
   flex-direction: column;
 }
