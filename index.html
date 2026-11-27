@@ -336,10 +336,35 @@
             <h3>7.1 Obecné schéma základní desky</h3>
             <p>Fotografie ukazuje skutečnou základní desku; rozmístění součástí se liší podle modelu. Zadní konektory jsou na levém okraji desky a jsou přístupné ze zadní strany skříně.</p>
             <div class="diagram motherboard-diagram">
-              <div class="motherboard-photo-board">
-                <img src="assets/FQDK100501-600-600.webp" alt="Skutečná základní deska GIGABYTE Z790 AORUS ELITE AX, pohled shora">
-              </div>
-              <p class="caption">Skutečná fotografie základní desky ATX. Konkrétní rozmístění součástí se může podle modelu lišit.</p>
+              <svg viewBox="0 0 760 600" role="img" aria-labelledby="board-photo-title board-photo-desc">
+                <title id="board-photo-title">Skutečná základní deska s popsanými součástmi</title>
+                <desc id="board-photo-desc">Fotografie desky GIGABYTE Z790 AORUS ELITE AX se šipkami k patici procesoru, napájení CPU, paměťovým slotům, čipové sadě, PCI Express, SATA, zadním portům a 24pinovému ATX konektoru.</desc>
+                <defs><marker id="board-photo-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0,8 4,0 8" fill="#e2bb36"/></marker></defs>
+                <image href="assets/FQDK100501-600-600.webp" x="80" y="0" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>
+                <g fill="none" stroke="#e2bb36" stroke-width="3" marker-end="url(#board-photo-arrow)">
+                  <path d="M78 144 L330 160"/>
+                  <path d="M380 30 L430 14"/>
+                  <path d="M682 132 L545 205"/>
+                  <path d="M78 248 L145 220"/>
+                  <path d="M78 396 L280 455"/>
+                  <path d="M78 512 L480 460"/>
+                  <path d="M682 242 L610 260"/>
+                  <path d="M682 450 L620 430"/>
+                </g>
+                <g fill="#ffffff" stroke="#426a4a" stroke-width="2" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+                  <rect x="2" y="124" width="76" height="40" rx="4"/>
+                  <text x="40" y="140" fill="#202820">PATICE CPU</text><text x="40" y="154" fill="#202820" font-size="10">(procesor + chladič)</text>
+                  <rect x="315" y="4" width="130" height="26" rx="4"/><text x="380" y="21" fill="#202820">napájení CPU</text>
+                  <rect x="682" y="118" width="76" height="28" rx="4"/><text x="720" y="137" fill="#202820">DIMM / RAM</text>
+                  <rect x="2" y="234" width="76" height="28" rx="4"/><text x="40" y="253" fill="#202820">ZADNÍ PORTY</text>
+                  <rect x="2" y="374" width="76" height="44" rx="4"/>
+                  <text x="40" y="392" fill="#202820" font-size="10">PCIe ×1 / další</text><text x="40" y="406" fill="#202820" font-size="10">rozšiřující slot</text>
+                  <rect x="2" y="498" width="76" height="28" rx="4"/><text x="40" y="517" fill="#202820">čipová sada</text>
+                  <rect x="682" y="228" width="76" height="28" rx="4"/><text x="720" y="247" fill="#202820">24pin ATX</text>
+                  <rect x="682" y="436" width="76" height="28" rx="4"/><text x="720" y="455" fill="#202820" font-size="10">SATA konektory</text>
+                </g>
+              </svg>
+              <p class="caption">Šipky ukazují, kde se důležité součásti nacházejí na skutečné desce.</p>
             </div>
             <p class="note"><strong>Postup kreslení u tabule:</strong> Nakresli obrys desky a označ zadní porty. Přidej patici CPU, vedle ní DIMM sloty, dlouhý PCIe slot pro grafickou kartu, M.2 a SATA pro disky a napájecí konektory. Nakonec vysvětli, že deska tyto části propojuje a porty zajišťují spojení s periferiemi.</p>
           </section>
