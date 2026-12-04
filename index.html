@@ -75,6 +75,15 @@
               <li><a href="#slovnicek-desky">7.7 Slovníček pojmů</a></li>
             </ul>
           </li>
+          <li><a href="#princip-cpu">Princip funkčnosti CPU</a>
+            <ul>
+              <li><a href="#schema-cpu">8.1 Schéma CPU</a></li>
+              <li><a href="#program-1">8.2 Program 8 + 5 − 3</a></li>
+              <li><a href="#program-2">8.3 Program (12 + 7) − 4</a></li>
+              <li><a href="#pojmy-cpu">8.4 Program, instrukce, registr a paměť</a></li>
+              <li><a href="#chyba-cpu">8.5 Hledání a oprava chyby</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
       <article class="content">
@@ -409,7 +418,7 @@
                   <tr><th scope="row">USB-B</th><td>Nejčastěji připojuje periferní zařízení, například tiskárnu, kabelem k počítači.</td><td>Typicky bývá na straně zařízení, ne na zadním panelu základní desky; nezaměňovat s běžnými hostitelskými USB-A/USB-C porty.</td></tr>
                   <tr><th scope="row">HDMI / DisplayPort</th><td>Digitální obraz a zvuk do monitoru nebo televizoru.</td><td>Výstup základní desky funguje jen tehdy, když procesor poskytuje integrovanou grafiku. S dedikovanou grafikou se monitor obvykle zapojí do jejího výstupu.</td></tr>
                   <tr><th scope="row">Thunderbolt / USB4</th><td>Rychlé připojení například dokovací stanice, úložiště nebo monitoru.</td><td>U některých desek využívá konektor USB-C, ale přítomnost USB-C sama o sobě podporu Thunderbolt ani USB4 nezaručuje.</td></tr>
-                  <tr><th scope="row">Audio 3,5 mm / S/PDIF</th><td>Analogové audio konektory pro reproduktory, sluchátka a mikrofon; S/PDIF přenáší digitální zvuk.</td><td>Počet a barevné označení zdířek závisí na desce. Vícekanálový zvuk může používat samostatné konektory.</td></tr>
+                  <tr><th scope="row">Audio 3,5 mm / S/PDIF</th><td>Zvukový výstup (line-out/sluchátka) připojí reproduktory nebo sluchátka; vstup (mic-in/line-in) slouží pro mikrofon či jiný zdroj zvuku. S/PDIF přenáší digitální zvuk.</td><td>Počet a barevné označení zdířek závisí na desce. Vícekanálový zvuk může používat samostatné výstupní konektory.</td></tr>
                   <tr><th scope="row">RJ-45 Ethernet / antény</th><td>Kabelová síť, případně připojení externích antén Wi-Fi.</td><td>Wi-Fi a Bluetooth nejsou na všech deskách; antény připojujeme jen tehdy, pokud je deska podporuje.</td></tr>
                 </tbody>
               </table>
@@ -547,6 +556,115 @@
 
 
           <p class="note"><strong>Kontrola zadání:</strong> vybral jsem dvě desky od ASUS a GIGABYTE s odkazem na oficiální podporu/manuál, nákresy označují všech sedm požadovaných částí, rozměry jsou uvedeny a slovníček obsahuje šest vysvětlených pojmů.</p>
+        </section>
+
+        <section id="princip-cpu">
+          <h2>8. Princip funkčnosti CPU</h2>
+          <p>CPU (procesor) vykonává instrukce programu. Řadič koordinuje jejich průběh, aritmeticko-logická jednotka (ALU) provádí výpočty a logická rozhodnutí a registry jsou malé rychlé úložné prostory uvnitř procesoru. Následující instrukce tvoří výukový model, nikoli skutečný strojový kód.</p>
+
+          <section id="schema-cpu">
+            <h3>8.1 Schéma CPU a operační paměti</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 310" role="img" aria-labelledby="cpu-diagram-title cpu-diagram-desc">
+                <title id="cpu-diagram-title">Modelové schéma procesoru a operační paměti</title>
+                <desc id="cpu-diagram-desc">Uvnitř CPU jsou řadič, aritmeticko-logická jednotka ALU a registr R. Operační paměť je mimo procesor a propojuje se s ním pro čtení instrukcí a ukládání dat.</desc>
+                <defs>
+                  <marker id="cpu-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                    <path d="M0 0 L9 4.5 L0 9 Z" fill="#426a4a"/>
+                  </marker>
+                </defs>
+                <g fill="#fff" stroke="#426a4a" stroke-width="3">
+                  <rect x="55" y="35" width="470" height="230" rx="12"/>
+                  <rect x="85" y="95" width="175" height="100" rx="8"/>
+                  <rect x="305" y="95" width="175" height="100" rx="8"/>
+                  <rect x="305" y="218" width="175" height="38" rx="8"/>
+                  <rect x="570" y="95" width="150" height="100" rx="8"/>
+                </g>
+                <g fill="#202820" font-family="Arial, sans-serif" text-anchor="middle">
+                  <text x="290" y="68" font-size="22" font-weight="bold">CPU / procesor</text>
+                  <text x="172" y="137" font-size="19" font-weight="bold">Řadič</text>
+                  <text x="172" y="163" font-size="15">řídí průběh instrukcí</text>
+                  <text x="392" y="137" font-size="19" font-weight="bold">ALU</text>
+                  <text x="392" y="163" font-size="15">výpočty a logika</text>
+                  <text x="645" y="137" font-size="19" font-weight="bold">Operační paměť</text>
+                  <text x="645" y="163" font-size="15">program a data</text>
+                  <text x="392" y="243" font-size="17" font-weight="bold">Registr R</text>
+                  <text x="645" y="218" font-size="14">uložený výsledek</text>
+                </g>
+                <g fill="none" stroke="#426a4a" stroke-width="3" marker-end="url(#cpu-arrow)">
+                  <path d="M260 125 H300"/>
+                  <path d="M305 170 H265"/>
+                  <path d="M525 125 H565"/>
+                  <path d="M565 170 H530"/>
+                  <path d="M390 195 V218"/>
+                </g>
+                <g fill="#426a4a" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">
+                  <text x="280" y="113">řízení</text>
+                  <text x="280" y="190">výsledek</text>
+                  <text x="545" y="113">čtení</text>
+                  <text x="545" y="190">zápis</text>
+                </g>
+              </svg>
+              <p class="caption">Zjednodušené vlastní schéma: registr R uchovává hodnotu, se kterou modelový program právě pracuje.</p>
+            </div>
+          </section>
+
+          <section id="program-1">
+            <h3>8.2 Průběh programu LOAD 8, ADD 5, SUB 3, STORE</h3>
+            <p>Začnu instrukcí LOAD 8, pak k hodnotě v R přičtu 5, odečtu 3 a výsledek uložím do operační paměti.</p>
+            <table>
+              <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">Provedená činnost</th><th scope="col">R po kroku</th><th scope="col">Paměť</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>LOAD 8</td><td>Načtu 8 do registru R.</td><td>8</td><td>beze změny</td></tr>
+                <tr><th scope="row">2</th><td>ADD 5</td><td>R = 8 + 5</td><td>13</td><td>beze změny</td></tr>
+                <tr><th scope="row">3</th><td>SUB 3</td><td>R = 13 − 3</td><td>10</td><td>beze změny</td></tr>
+                <tr><th scope="row">4</th><td>STORE</td><td>Uložím hodnotu z R.</td><td>10</td><td>uložený výsledek: 10</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Výpočet:</strong> 8 + 5 − 3 = 10.</p>
+          </section>
+
+          <section id="program-2">
+            <h3>8.3 Průběh programu pro (12 + 7) − 4</h3>
+            <p>Stejným způsobem nejprve načtu 12, přičtu 7, odečtu 4 a výsledek uložím.</p>
+            <table>
+              <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">Provedená činnost</th><th scope="col">R po kroku</th><th scope="col">Paměť</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>LOAD 12</td><td>Načtu 12 do registru R.</td><td>12</td><td>beze změny</td></tr>
+                <tr><th scope="row">2</th><td>ADD 7</td><td>R = 12 + 7</td><td>19</td><td>beze změny</td></tr>
+                <tr><th scope="row">3</th><td>SUB 4</td><td>R = 19 − 4</td><td>15</td><td>beze změny</td></tr>
+                <tr><th scope="row">4</th><td>STORE</td><td>Uložím hodnotu z R.</td><td>15</td><td>uložený výsledek: 15</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Výpočet:</strong> (12 + 7) − 4 = 15.</p>
+          </section>
+
+          <section id="pojmy-cpu">
+            <h3>8.4 Program, instrukce, registr a paměť</h3>
+            <ul>
+              <li><strong>Program:</strong> Program je uspořádaná posloupnost instrukcí, která popisuje úlohu pro procesor.</li>
+              <li><strong>Instrukce:</strong> Instrukce je jeden příkaz, který procesoru určuje konkrétní operaci.</li>
+              <li><strong>Registr:</strong> Registr je malá a rychlá vnitřní paměť procesoru pro právě zpracovávanou hodnotu.</li>
+              <li><strong>Paměť:</strong> Operační paměť uchovává programy a data, která procesor právě potřebuje.</li>
+            </ul>
+          </section>
+
+          <section id="chyba-cpu">
+            <h3>8.5 Hledání a oprava chyby</h3>
+            <p>Chybný program pro výpočet (12 + 7) − 4 omylem odečte 7 místo 4:</p>
+            <p><code>LOAD 12 → ADD 7 → SUB 7 → STORE</code></p>
+            <table>
+              <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">R po kroku</th><th scope="col">Kontrola</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>LOAD 12</td><td>12</td><td>Správně, R = 12.</td></tr>
+                <tr><th scope="row">2</th><td>ADD 7</td><td>19</td><td>Správně, R = 12 + 7.</td></tr>
+                <tr><th scope="row">3</th><td>SUB 7</td><td>12</td><td>První chyba: mělo se odečíst 4, takže správně mělo být R = 19 − 4 = 15.</td></tr>
+                <tr><th scope="row">4</th><td>STORE</td><td>12</td><td>Uložil by se chybný výsledek.</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Oprava kroku 3:</strong> SUB 7 změním na SUB 4; potom R = 15 a STORE uloží správný výsledek 15.</p>
+          </section>
+          <p class="note"><strong>Kontrola zadání:</strong> Schéma označuje řadič, ALU, registr R a operační paměť; obě tabulky uvádějí R po každé instrukci; chybový rozbor určuje první chybný krok a jeho opravu.</p>
         </section>
       </article>
     </div>
