@@ -45,6 +45,118 @@ nav a:hover, nav a:focus { background: #ffffff; text-decoration: underline; }
 .diagram { margin: 16px 0 8px; padding: 10px; border: 1px solid var(--line); background: #fff; overflow-x: auto; }
 .diagram svg { display: block; width: 100%; min-width: 440px; height: auto; }
 .caption { margin: 6px 0 0; font-size: .92rem; color: var(--muted); }
+.cpu-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  margin: 14px 0 20px;
+}
+.cpu-intro p { margin: 0; padding: 14px 16px; background: #fff; border: 1px solid var(--line); }
+.cpu-intro .cpu-model-note { background: var(--soft-yellow); border-left: 4px solid #b58b18; }
+.cpu-diagram {
+  margin: 14px 0 20px;
+  padding: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.cpu-diagram svg { display: block; width: 100%; min-width: 620px; max-width: 820px; height: auto; margin: 0 auto; }
+.cpu-diagram figcaption { max-width: 75ch; margin: 8px auto 0; color: var(--muted); font-size: .92rem; }
+.cpu-program {
+  margin: 12px 0 18px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.cpu-instructions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: cpu-step;
+}
+.cpu-instructions li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  counter-increment: cpu-step;
+}
+.cpu-instructions li::before {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--soft-green);
+  color: var(--green);
+  content: counter(cpu-step);
+  font-size: .82rem;
+  font-weight: bold;
+}
+.cpu-instructions li:not(:last-child)::after {
+  margin-left: 2px;
+  color: var(--muted);
+  content: "→";
+}
+.cpu-instructions code, .cpu-table code, .cpu-fix code {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--soft-green);
+  color: #234d34;
+  font-weight: bold;
+}
+.cpu-table-wrap { overflow-x: auto; }
+.cpu-table { min-width: 620px; margin: 0; background: #fff; }
+.cpu-table th, .cpu-table td { padding: 9px 10px; vertical-align: middle; }
+.cpu-table thead th { white-space: nowrap; }
+.cpu-table tbody tr:nth-child(even) { background: #f7f9f6; }
+.cpu-value {
+  display: inline-block;
+  min-width: 2.4rem;
+  padding: 2px 8px;
+  border-radius: 1rem;
+  background: var(--soft-green);
+  color: #234d34;
+  text-align: center;
+}
+.cpu-answer {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-left: 4px solid var(--green);
+  background: var(--soft-green);
+}
+.cpu-concepts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.cpu-concepts div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.cpu-concepts dt { margin-bottom: 4px; color: var(--green); font-weight: bold; }
+.cpu-concepts dd { margin: 0; }
+.cpu-error { border-color: #d6a5a1; }
+.cpu-error-label { margin: 0 0 12px; color: #7a2925; }
+.cpu-instructions .is-error::before { background: #f8e3e1; color: #7a2925; }
+.cpu-instructions .is-error code { background: #f8e3e1; color: #7a2925; }
+.cpu-table .cpu-error-row, .cpu-table .cpu-error-row th { background: #f8e3e1; }
+.cpu-error-row .cpu-value { background: #f1ceca; color: #7a2925; }
+.cpu-fix {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--green);
+  background: var(--soft-green);
+}
 .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .model { padding: 14px; border: 1px solid var(--line); background: #fff; }
 .model p { margin: 8px 0; }
@@ -237,6 +349,7 @@ footer p { margin: 0 auto; }
   .layout { grid-template-columns: 1fr; }
   .models, .cards, .timeline, .architecture-diagrams, .history-timeline,
   .motherboard-models, .motherboard-parts, .motherboard-glossary { grid-template-columns: 1fr; }
+  .cpu-intro, .cpu-concepts { grid-template-columns: 1fr; }
   .site-header { padding: 22px 18px; }
   .content { padding: 18px; }
   .flow { grid-template-columns: 1fr; gap: 6px; }

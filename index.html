@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Sebastian Bitto">
   <title>Generace počítačů</title>
-  <link rel="stylesheet" href="styles.css?v=20261127-3">
+  <link rel="stylesheet" href="styles.css?v=20261204-1">
   <script src="script.js?v=20261127-2" defer></script>
 </head>
 <body>
@@ -560,109 +560,138 @@
 
         <section id="princip-cpu">
           <h2>8. Princip funkčnosti CPU</h2>
-          <p>CPU (procesor) vykonává instrukce programu. Řadič koordinuje jejich průběh, aritmeticko-logická jednotka (ALU) provádí výpočty a logická rozhodnutí a registry jsou malé rychlé úložné prostory uvnitř procesoru. Následující instrukce tvoří výukový model, nikoli skutečný strojový kód.</p>
+          <div class="cpu-intro">
+            <p><strong>CPU (procesor)</strong> vykonává instrukce programu. Řadič organizuje jejich průběh, aritmeticko-logická jednotka (ALU) počítá a registr R drží právě zpracovávanou hodnotu.</p>
+            <p class="cpu-model-note">Jde o výukový model, ne o skutečný strojový kód. Po každé instrukci sleduj hodnotu v R.</p>
+          </div>
 
           <section id="schema-cpu">
             <h3>8.1 Schéma CPU a operační paměti</h3>
-            <div class="diagram">
-              <svg viewBox="0 0 760 310" role="img" aria-labelledby="cpu-diagram-title cpu-diagram-desc">
-                <title id="cpu-diagram-title">Modelové schéma procesoru a operační paměti</title>
-                <desc id="cpu-diagram-desc">Uvnitř CPU jsou řadič, aritmeticko-logická jednotka ALU a registr R. Operační paměť je mimo procesor a propojuje se s ním pro čtení instrukcí a ukládání dat.</desc>
+            <figure class="cpu-diagram">
+              <svg viewBox="0 0 760 440" role="img" aria-labelledby="cpu-diagram-title cpu-diagram-desc">
+                <title id="cpu-diagram-title">Procesor, jeho hlavní části a operační paměť</title>
+                <desc id="cpu-diagram-desc">Velký obrys označuje CPU. Uvnitř jsou řadič, ALU a registr R; vedle něj je operační paměť. Šipky ukazují řízení, předávání hodnot a čtení či zápis dat.</desc>
                 <defs>
-                  <marker id="cpu-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-                    <path d="M0 0 L9 4.5 L0 9 Z" fill="#426a4a"/>
+                  <marker id="cpu-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                    <path d="M0 0 L10 5 L0 10 Z" fill="#426a4a"/>
+                  </marker>
+                  <marker id="cpu-arrow-yellow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                    <path d="M0 0 L10 5 L0 10 Z" fill="#b58b18"/>
                   </marker>
                 </defs>
+                <g fill="none" stroke="#426a4a" stroke-width="5" stroke-linecap="round">
+                  <path d="M90 42 V25 M140 42 V25 M190 42 V25 M240 42 V25 M290 42 V25 M340 42 V25 M390 42 V25 M440 42 V25"/>
+                  <path d="M90 415 V398 M140 415 V398 M190 415 V398 M240 415 V398 M290 415 V398 M340 415 V398 M390 415 V398 M440 415 V398"/>
+                </g>
                 <g fill="#fff" stroke="#426a4a" stroke-width="3">
-                  <rect x="55" y="35" width="470" height="230" rx="12"/>
-                  <rect x="85" y="95" width="175" height="100" rx="8"/>
-                  <rect x="305" y="95" width="175" height="100" rx="8"/>
-                  <rect x="305" y="218" width="175" height="38" rx="8"/>
-                  <rect x="570" y="95" width="150" height="100" rx="8"/>
+                  <rect x="55" y="42" width="435" height="356" rx="24"/>
+                  <rect x="95" y="105" width="355" height="90" rx="14" fill="#eef3ec"/>
+                  <rect x="75" y="270" width="170" height="92" rx="14" fill="#fff7dc" stroke="#b58b18"/>
+                  <rect x="285" y="270" width="170" height="92" rx="14" fill="#eef3ec"/>
+                  <rect x="545" y="145" width="185" height="155" rx="18"/>
+                  <path d="M585 228 H689 M585 247 H689 M585 266 H689" stroke="#cbd2c9" stroke-width="2"/>
+                </g>
+                <g fill="none" stroke="#426a4a" stroke-width="4" marker-end="url(#cpu-arrow)">
+                  <path d="M272 195 V225 H160 V260"/>
+                  <path d="M250 316 H280"/>
+                  <path d="M545 190 H505"/>
+                  <path d="M490 255 H535"/>
                 </g>
                 <g fill="#202820" font-family="Arial, sans-serif" text-anchor="middle">
-                  <text x="290" y="68" font-size="22" font-weight="bold">CPU / procesor</text>
-                  <text x="172" y="137" font-size="19" font-weight="bold">Řadič</text>
-                  <text x="172" y="163" font-size="15">řídí průběh instrukcí</text>
-                  <text x="392" y="137" font-size="19" font-weight="bold">ALU</text>
-                  <text x="392" y="163" font-size="15">výpočty a logika</text>
-                  <text x="645" y="137" font-size="19" font-weight="bold">Operační paměť</text>
-                  <text x="645" y="163" font-size="15">program a data</text>
-                  <text x="392" y="243" font-size="17" font-weight="bold">Registr R</text>
-                  <text x="645" y="218" font-size="14">uložený výsledek</text>
+                  <text x="272" y="80" font-size="25" font-weight="bold">CPU / PROCESOR</text>
+                  <text x="272" y="145" font-size="23" font-weight="bold">ŘADIČ</text>
+                  <text x="272" y="174" font-size="16">řídí pořadí a průběh instrukcí</text>
+                  <text x="160" y="310" font-size="23" font-weight="bold">ALU</text>
+                  <text x="160" y="338" font-size="15">počítá</text>
+                  <text x="370" y="310" font-size="22" font-weight="bold">REGISTR R</text>
+                  <text x="370" y="338" font-size="15">uchovává hodnotu</text>
+                  <text x="637" y="175" font-size="17" font-weight="bold">OPERAČNÍ</text>
+                  <text x="637" y="198" font-size="17" font-weight="bold">PAMĚŤ</text>
+                  <text x="637" y="290" font-size="14">program a data</text>
                 </g>
-                <g fill="none" stroke="#426a4a" stroke-width="3" marker-end="url(#cpu-arrow)">
-                  <path d="M260 125 H300"/>
-                  <path d="M305 170 H265"/>
-                  <path d="M525 125 H565"/>
-                  <path d="M565 170 H530"/>
-                  <path d="M390 195 V218"/>
-                </g>
-                <g fill="#426a4a" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">
-                  <text x="280" y="113">řízení</text>
-                  <text x="280" y="190">výsledek</text>
-                  <text x="545" y="113">čtení</text>
-                  <text x="545" y="190">zápis</text>
+                <g fill="#426a4a" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">
+                  <text x="210" y="219">řízení</text>
+                  <text x="265" y="301">data</text>
+                  <text x="522" y="178">LOAD</text>
+                  <text x="512" y="278">STORE</text>
                 </g>
               </svg>
-              <p class="caption">Zjednodušené vlastní schéma: registr R uchovává hodnotu, se kterou modelový program právě pracuje.</p>
-            </div>
+              <figcaption>Řadič určuje, co se provede. ALU počítá s hodnotami v registru R; paměť dodává vstupy a přijímá uložený výsledek.</figcaption>
+            </figure>
           </section>
 
           <section id="program-1">
             <h3>8.2 Průběh programu LOAD 8, ADD 5, SUB 3, STORE</h3>
-            <p>Začnu instrukcí LOAD 8, pak k hodnotě v R přičtu 5, odečtu 3 a výsledek uložím do operační paměti.</p>
-            <table>
-              <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">Provedená činnost</th><th scope="col">R po kroku</th><th scope="col">Paměť</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">1</th><td>LOAD 8</td><td>Načtu 8 do registru R.</td><td>8</td><td>beze změny</td></tr>
-                <tr><th scope="row">2</th><td>ADD 5</td><td>R = 8 + 5</td><td>13</td><td>beze změny</td></tr>
-                <tr><th scope="row">3</th><td>SUB 3</td><td>R = 13 − 3</td><td>10</td><td>beze změny</td></tr>
-                <tr><th scope="row">4</th><td>STORE</td><td>Uložím hodnotu z R.</td><td>10</td><td>uložený výsledek: 10</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Výpočet:</strong> 8 + 5 − 3 = 10.</p>
+            <article class="cpu-program">
+              <ol class="cpu-instructions" aria-label="Instrukce programu">
+                <li><code>LOAD 8</code></li><li><code>ADD 5</code></li><li><code>SUB 3</code></li><li><code>STORE</code></li>
+              </ol>
+              <div class="cpu-table-wrap">
+                <table class="cpu-table">
+                  <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">Co se stane</th><th scope="col">R po kroku</th><th scope="col">Paměť</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">1</th><td><code>LOAD 8</code></td><td>Načtu 8 do registru.</td><td><strong class="cpu-value">8</strong></td><td>beze změny</td></tr>
+                    <tr><th scope="row">2</th><td><code>ADD 5</code></td><td>8 + 5</td><td><strong class="cpu-value">13</strong></td><td>beze změny</td></tr>
+                    <tr><th scope="row">3</th><td><code>SUB 3</code></td><td>13 − 3</td><td><strong class="cpu-value">10</strong></td><td>beze změny</td></tr>
+                    <tr><th scope="row">4</th><td><code>STORE</code></td><td>Zapíšu hodnotu z registru.</td><td><strong class="cpu-value">10</strong></td><td>výsledek: 10</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cpu-answer"><strong>Výsledek:</strong> 8 + 5 − 3 = 10</p>
+            </article>
           </section>
 
           <section id="program-2">
             <h3>8.3 Průběh programu pro (12 + 7) − 4</h3>
-            <p>Stejným způsobem nejprve načtu 12, přičtu 7, odečtu 4 a výsledek uložím.</p>
-            <table>
-              <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">Provedená činnost</th><th scope="col">R po kroku</th><th scope="col">Paměť</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">1</th><td>LOAD 12</td><td>Načtu 12 do registru R.</td><td>12</td><td>beze změny</td></tr>
-                <tr><th scope="row">2</th><td>ADD 7</td><td>R = 12 + 7</td><td>19</td><td>beze změny</td></tr>
-                <tr><th scope="row">3</th><td>SUB 4</td><td>R = 19 − 4</td><td>15</td><td>beze změny</td></tr>
-                <tr><th scope="row">4</th><td>STORE</td><td>Uložím hodnotu z R.</td><td>15</td><td>uložený výsledek: 15</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Výpočet:</strong> (12 + 7) − 4 = 15.</p>
+            <article class="cpu-program">
+              <ol class="cpu-instructions" aria-label="Instrukce programu">
+                <li><code>LOAD 12</code></li><li><code>ADD 7</code></li><li><code>SUB 4</code></li><li><code>STORE</code></li>
+              </ol>
+              <div class="cpu-table-wrap">
+                <table class="cpu-table">
+                  <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">Co se stane</th><th scope="col">R po kroku</th><th scope="col">Paměť</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">1</th><td><code>LOAD 12</code></td><td>Načtu 12 do registru.</td><td><strong class="cpu-value">12</strong></td><td>beze změny</td></tr>
+                    <tr><th scope="row">2</th><td><code>ADD 7</code></td><td>12 + 7</td><td><strong class="cpu-value">19</strong></td><td>beze změny</td></tr>
+                    <tr><th scope="row">3</th><td><code>SUB 4</code></td><td>19 − 4</td><td><strong class="cpu-value">15</strong></td><td>beze změny</td></tr>
+                    <tr><th scope="row">4</th><td><code>STORE</code></td><td>Zapíšu hodnotu z registru.</td><td><strong class="cpu-value">15</strong></td><td>výsledek: 15</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cpu-answer"><strong>Výsledek:</strong> (12 + 7) − 4 = 15</p>
+            </article>
           </section>
 
           <section id="pojmy-cpu">
             <h3>8.4 Program, instrukce, registr a paměť</h3>
-            <ul>
-              <li><strong>Program:</strong> Program je uspořádaná posloupnost instrukcí, která popisuje úlohu pro procesor.</li>
-              <li><strong>Instrukce:</strong> Instrukce je jeden příkaz, který procesoru určuje konkrétní operaci.</li>
-              <li><strong>Registr:</strong> Registr je malá a rychlá vnitřní paměť procesoru pro právě zpracovávanou hodnotu.</li>
-              <li><strong>Paměť:</strong> Operační paměť uchovává programy a data, která procesor právě potřebuje.</li>
-            </ul>
+            <dl class="cpu-concepts">
+              <div><dt>Program</dt><dd>Uspořádaná posloupnost instrukcí, která popisuje úlohu pro procesor.</dd></div>
+              <div><dt>Instrukce</dt><dd>Jeden příkaz, který procesoru určuje konkrétní operaci.</dd></div>
+              <div><dt>Registr</dt><dd>Malá a rychlá vnitřní paměť procesoru pro právě zpracovávanou hodnotu.</dd></div>
+              <div><dt>Operační paměť</dt><dd>Uchovává programy a data, která procesor právě potřebuje.</dd></div>
+            </dl>
           </section>
 
           <section id="chyba-cpu">
             <h3>8.5 Hledání a oprava chyby</h3>
-            <p>Chybný program pro výpočet (12 + 7) − 4 omylem odečte 7 místo 4:</p>
-            <p><code>LOAD 12 → ADD 7 → SUB 7 → STORE</code></p>
-            <table>
-              <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">R po kroku</th><th scope="col">Kontrola</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">1</th><td>LOAD 12</td><td>12</td><td>Správně, R = 12.</td></tr>
-                <tr><th scope="row">2</th><td>ADD 7</td><td>19</td><td>Správně, R = 12 + 7.</td></tr>
-                <tr><th scope="row">3</th><td>SUB 7</td><td>12</td><td>První chyba: mělo se odečíst 4, takže správně mělo být R = 19 − 4 = 15.</td></tr>
-                <tr><th scope="row">4</th><td>STORE</td><td>12</td><td>Uložil by se chybný výsledek.</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Oprava kroku 3:</strong> SUB 7 změním na SUB 4; potom R = 15 a STORE uloží správný výsledek 15.</p>
+            <article class="cpu-program cpu-error">
+              <p class="cpu-error-label"><strong>Chyba v programu:</strong> místo odečtení 4 je omylem použito 7.</p>
+              <ol class="cpu-instructions" aria-label="Chybný program">
+                <li><code>LOAD 12</code></li><li><code>ADD 7</code></li><li class="is-error"><code>SUB 7</code></li><li><code>STORE</code></li>
+              </ol>
+              <div class="cpu-table-wrap">
+                <table class="cpu-table">
+                  <thead><tr><th scope="col">Krok</th><th scope="col">Instrukce</th><th scope="col">R po kroku</th><th scope="col">Kontrola</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">1</th><td><code>LOAD 12</code></td><td><strong class="cpu-value">12</strong></td><td>Správně.</td></tr>
+                    <tr><th scope="row">2</th><td><code>ADD 7</code></td><td><strong class="cpu-value">19</strong></td><td>Správně: 12 + 7.</td></tr>
+                    <tr class="cpu-error-row"><th scope="row">3</th><td><code>SUB 7</code></td><td><strong class="cpu-value">12</strong></td><td><strong>První chyba:</strong> správně má být SUB 4, tedy 19 − 4 = 15.</td></tr>
+                    <tr><th scope="row">4</th><td><code>STORE</code></td><td><strong class="cpu-value">12</strong></td><td>Uložil by se chybný výsledek.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="cpu-fix"><strong>Oprava:</strong> změním krok 3 na <code>SUB 4</code>; R bude 15 a právě tuto hodnotu uložím.</p>
+            </article>
           </section>
           <p class="note"><strong>Kontrola zadání:</strong> Schéma označuje řadič, ALU, registr R a operační paměť; obě tabulky uvádějí R po každé instrukci; chybový rozbor určuje první chybný krok a jeho opravu.</p>
         </section>
