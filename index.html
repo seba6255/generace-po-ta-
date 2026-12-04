@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Sebastian Bitto">
   <title>Generace počítačů</title>
-  <link rel="stylesheet" href="styles.css?v=20261204-1">
+  <link rel="stylesheet" href="styles.css?v=20261204-2">
   <script src="script.js?v=20261127-2" defer></script>
 </head>
 <body>
@@ -568,55 +568,95 @@
           <section id="schema-cpu">
             <h3>8.1 Schéma CPU a operační paměti</h3>
             <figure class="cpu-diagram">
-              <svg viewBox="0 0 760 440" role="img" aria-labelledby="cpu-diagram-title cpu-diagram-desc">
+              <svg viewBox="0 0 960 500" role="img" aria-labelledby="cpu-diagram-title cpu-diagram-desc">
                 <title id="cpu-diagram-title">Procesor, jeho hlavní části a operační paměť</title>
-                <desc id="cpu-diagram-desc">Velký obrys označuje CPU. Uvnitř jsou řadič, ALU a registr R; vedle něj je operační paměť. Šipky ukazují řízení, předávání hodnot a čtení či zápis dat.</desc>
+                <desc id="cpu-diagram-desc">Infografika ukazuje CPU jako čip s řadičem, aritmeticko-logickou jednotkou ALU a registrem R. Šipky označují řídicí signál, předání hodnot mezi registrem a ALU, načtení LOAD z operační paměti a uložení STORE zpět do paměti.</desc>
                 <defs>
-                  <marker id="cpu-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <filter id="cpu-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#152a32" flood-opacity=".18"/>
+                  </filter>
+                  <marker id="cpu-arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                    <path d="M0 0 L10 5 L0 10 Z" fill="#4e7892"/>
+                  </marker>
+                  <marker id="cpu-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
                     <path d="M0 0 L10 5 L0 10 Z" fill="#426a4a"/>
                   </marker>
-                  <marker id="cpu-arrow-yellow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <marker id="cpu-arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
                     <path d="M0 0 L10 5 L0 10 Z" fill="#b58b18"/>
                   </marker>
                 </defs>
-                <g fill="none" stroke="#426a4a" stroke-width="5" stroke-linecap="round">
-                  <path d="M90 42 V25 M140 42 V25 M190 42 V25 M240 42 V25 M290 42 V25 M340 42 V25 M390 42 V25 M440 42 V25"/>
-                  <path d="M90 415 V398 M140 415 V398 M190 415 V398 M240 415 V398 M290 415 V398 M340 415 V398 M390 415 V398 M440 415 V398"/>
+                <g fill="none" stroke="#b58b18" stroke-width="7" stroke-linecap="round">
+                  <path d="M105 48 V27 M165 48 V27 M225 48 V27 M285 48 V27 M345 48 V27 M405 48 V27 M465 48 V27 M525 48 V27 M585 48 V27"/>
+                  <path d="M105 452 V473 M165 452 V473 M225 452 V473 M285 452 V473 M345 452 V473 M405 452 V473 M465 452 V473 M525 452 V473 M585 452 V473"/>
                 </g>
-                <g fill="#fff" stroke="#426a4a" stroke-width="3">
-                  <rect x="55" y="42" width="435" height="356" rx="24"/>
-                  <rect x="95" y="105" width="355" height="90" rx="14" fill="#eef3ec"/>
-                  <rect x="75" y="270" width="170" height="92" rx="14" fill="#fff7dc" stroke="#b58b18"/>
-                  <rect x="285" y="270" width="170" height="92" rx="14" fill="#eef3ec"/>
-                  <rect x="545" y="145" width="185" height="155" rx="18"/>
-                  <path d="M585 228 H689 M585 247 H689 M585 266 H689" stroke="#cbd2c9" stroke-width="2"/>
+                <rect x="35" y="48" width="620" height="404" rx="30" fill="#203744" filter="url(#cpu-shadow)"/>
+                <g fill="none" stroke="#b58b18" stroke-width="7" stroke-linecap="round">
+                  <path d="M35 105 H15 M35 165 H15 M35 225 H15 M35 285 H15 M35 345 H15 M35 405 H15"/>
+                  <path d="M655 105 H675 M655 165 H675 M655 255 H675 M655 345 H675 M655 405 H675"/>
                 </g>
-                <g fill="none" stroke="#426a4a" stroke-width="4" marker-end="url(#cpu-arrow)">
-                  <path d="M272 195 V225 H160 V260"/>
-                  <path d="M250 316 H280"/>
-                  <path d="M545 190 H505"/>
-                  <path d="M490 255 H535"/>
+                <g fill="none" stroke-width="4" stroke-linecap="round">
+                  <path d="M235 245 H260" stroke="#4e7892" stroke-dasharray="5 5" marker-end="url(#cpu-arrow-blue)"/>
+                  <path d="M425 225 H470" stroke="#426a4a" marker-end="url(#cpu-arrow-green)"/>
+                  <path d="M470 285 H425" stroke="#4e7892" marker-end="url(#cpu-arrow-blue)"/>
+                  <path d="M735 225 H635" stroke="#4e7892" marker-end="url(#cpu-arrow-blue)"/>
+                  <path d="M635 315 H735" stroke="#b58b18" marker-end="url(#cpu-arrow-gold)"/>
                 </g>
-                <g fill="#202820" font-family="Arial, sans-serif" text-anchor="middle">
-                  <text x="272" y="80" font-size="25" font-weight="bold">CPU / PROCESOR</text>
-                  <text x="272" y="145" font-size="23" font-weight="bold">ŘADIČ</text>
-                  <text x="272" y="174" font-size="16">řídí pořadí a průběh instrukcí</text>
-                  <text x="160" y="310" font-size="23" font-weight="bold">ALU</text>
-                  <text x="160" y="338" font-size="15">počítá</text>
-                  <text x="370" y="310" font-size="22" font-weight="bold">REGISTR R</text>
-                  <text x="370" y="338" font-size="15">uchovává hodnotu</text>
-                  <text x="637" y="175" font-size="17" font-weight="bold">OPERAČNÍ</text>
-                  <text x="637" y="198" font-size="17" font-weight="bold">PAMĚŤ</text>
-                  <text x="637" y="290" font-size="14">program a data</text>
+                <g font-family="Arial, sans-serif" text-anchor="middle">
+                  <rect x="75" y="132" width="160" height="202" rx="18" fill="#eaf3f8" stroke="#91b3c5" stroke-width="3"/>
+                  <path d="M94 132 H216" stroke="#4e7892" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="155" cy="188" r="25" fill="#d2e5ef"/>
+                  <path d="M143 188 H167 M155 176 V200" stroke="#315c73" stroke-width="4" stroke-linecap="round"/>
+                  <text x="155" y="242" fill="#203744" font-size="20" font-weight="bold">ŘADIČ</text>
+                  <text x="155" y="270" fill="#435b68" font-size="14">dekóduje instrukci</text>
+                  <text x="155" y="292" fill="#435b68" font-size="14">a řídí její průběh</text>
+
+                  <rect x="260" y="132" width="165" height="202" rx="18" fill="#edf4ee" stroke="#94ad96" stroke-width="3"/>
+                  <path d="M280 132 H405" stroke="#426a4a" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="342" cy="190" r="29" fill="#dce8dd"/>
+                  <text x="342" y="200" fill="#315239" font-size="27" font-weight="bold">+ −</text>
+                  <text x="342" y="246" fill="#203744" font-size="21" font-weight="bold">ALU</text>
+                  <text x="342" y="273" fill="#435b68" font-size="14">počítá a rozhoduje</text>
+                  <text x="342" y="295" fill="#435b68" font-size="14">nad hodnotami v R</text>
+
+                  <rect x="470" y="132" width="165" height="202" rx="18" fill="#fff7dc" stroke="#d7bb62" stroke-width="3"/>
+                  <path d="M490 132 H615" stroke="#b58b18" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="552" cy="193" r="31" fill="#f3e7b8"/>
+                  <text x="552" y="203" fill="#624e12" font-size="28" font-weight="bold">R</text>
+                  <text x="552" y="250" fill="#203744" font-size="20" font-weight="bold">REGISTR</text>
+                  <text x="552" y="278" fill="#435b68" font-size="14">právě zpracovávaná</text>
+                  <text x="552" y="300" fill="#435b68" font-size="14">hodnota</text>
+
+                  <rect x="735" y="145" width="200" height="220" rx="18" fill="#fff" stroke="#91b3c5" stroke-width="3" filter="url(#cpu-shadow)"/>
+                  <path d="M755 183 H915" stroke="#4e7892" stroke-width="8" stroke-linecap="round"/>
+                  <text x="835" y="220" fill="#203744" font-size="18" font-weight="bold">OPERAČNÍ</text>
+                  <text x="835" y="244" fill="#203744" font-size="18" font-weight="bold">PAMĚŤ</text>
+                  <path d="M785 270 H885 M785 286 H885 M785 302 H885" stroke="#cbd2c9" stroke-width="4" stroke-linecap="round"/>
+                  <text x="835" y="340" fill="#435b68" font-size="14">program a data</text>
                 </g>
-                <g fill="#426a4a" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">
-                  <text x="210" y="219">řízení</text>
-                  <text x="265" y="301">data</text>
-                  <text x="522" y="178">LOAD</text>
-                  <text x="512" y="278">STORE</text>
+                <g font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">
+                  <rect x="216" y="211" width="64" height="22" rx="11" fill="#fff"/>
+                  <text x="248" y="226" fill="#315c73">ŘÍZENÍ</text>
+                  <rect x="419" y="193" width="58" height="20" rx="10" fill="#fff"/>
+                  <text x="448" y="207" fill="#315239">VÝSLEDEK</text>
+                  <rect x="421" y="294" width="52" height="20" rx="10" fill="#fff"/>
+                  <text x="447" y="308" fill="#315c73">HODNOTA</text>
+                  <rect x="660" y="193" width="58" height="22" rx="11" fill="#eaf3f8"/>
+                  <text x="689" y="208" fill="#315c73">LOAD</text>
+                  <rect x="657" y="322" width="64" height="22" rx="11" fill="#fff7dc"/>
+                  <text x="689" y="337" fill="#765e14">STORE</text>
+                </g>
+                <g font-family="Arial, sans-serif" fill="#fff">
+                  <text x="75" y="95" font-size="24" font-weight="bold">CPU</text>
+                  <text x="132" y="95" font-size="15" opacity=".8">CENTRÁLNÍ PROCESOR</text>
                 </g>
               </svg>
-              <figcaption>Řadič určuje, co se provede. ALU počítá s hodnotami v registru R; paměť dodává vstupy a přijímá uložený výsledek.</figcaption>
+              <ul class="cpu-legend" aria-label="Legenda šipek ve schématu">
+                <li><span class="cpu-legend-swatch cpu-key-control"></span>řízení řadičem</li>
+                <li><span class="cpu-legend-swatch cpu-key-read"></span>načtení a předání hodnoty</li>
+                <li><span class="cpu-legend-swatch cpu-key-result"></span>výsledek výpočtu</li>
+                <li><span class="cpu-legend-swatch cpu-key-store"></span>uložení do paměti</li>
+              </ul>
+              <figcaption>Čti šipky takto: <strong>LOAD</strong> přenese údaj z paměti do R, <strong>ALU</strong> provede výpočet a výsledek vrátí do R, <strong>STORE</strong> uloží R zpět do paměti.</figcaption>
             </figure>
           </section>
 
